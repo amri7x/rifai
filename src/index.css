@@ -1,3 +1,124 @@
+@import "tailwindcss";
+
+/* Semantic utilities */
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: var(--page-bg);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-active: var(--secondary-active);
+
+  --color-border: var(--border);
+  --color-badge: var(--badge);
+  --color-badge-foreground: var(--badge-foreground);
+  --color-focus-ring: var(--focus-ring);
+}
+
+/* Light Mode - default */
 :root {
+  color-scheme: light;
+
+  --page-bg: #F7F3EF;
+  --surface: #FFFFFF;
+  --foreground: #302720;
+  --muted: #66594F;
+
+  --primary: #6F4E37;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #5B3F2D;
+  --primary-active: #4D3527;
+
+  --secondary-hover: #F0E7E0;
+  --secondary-active: #E8DCD2;
+
+  --border: #D2C1B4;
+  --badge: #EEE5DD;
+  --badge-foreground: #5D4637;
+  --focus-ring: #6F4E37;
+}
+
+/* Dark Mode - manual */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-bg: #211C19;
+  --surface: #302720;
+  --foreground: #F7F3EF;
+  --muted: #C9B9AA;
+
+  --primary: #C29A7A;
+  --primary-foreground: #211C19;
+  --primary-hover: #D1AA8A;
+  --primary-active: #B48C6D;
+
+  --secondary-hover: #3B3029;
+  --secondary-active: #44352D;
+
+  --border: #655247;
+  --badge: #43352D;
+  --badge-foreground: #E0BEA1;
+  --focus-ring: #C29A7A;
+}
+
+/* System preference before ThemeProvider is initialized */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --page-bg: #211C19;
+    --surface: #302720;
+    --foreground: #F7F3EF;
+    --muted: #C9B9AA;
+
+    --primary: #C29A7A;
+    --primary-foreground: #211C19;
+    --primary-hover: #D1AA8A;
+    --primary-active: #B48C6D;
+
+    --secondary-hover: #3B3029;
+    --secondary-active: #44352D;
+
+    --border: #655247;
+    --badge: #43352D;
+    --badge-foreground: #E0BEA1;
+    --focus-ring: #C29A7A;
+  }
+}
+
+/* Global styles */
+* {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--page-bg);
+  color: var(--foreground);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

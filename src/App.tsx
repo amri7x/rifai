@@ -1,1 +1,1 @@
-export const App = () => <h1>Portofolio</h1>
+export const App = () => <h1 className="text-7xl">Portofolio</h1>

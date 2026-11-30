@@ -8,6 +8,17 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Fall back to system preference
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
