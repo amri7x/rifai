@@ -1,6 +1,9 @@
 import { ThemeModeControl } from "./components/ui/ThemeModeControl"
 import { Container } from "./components/layout/Container";
 import { Button } from "./components/ui/Button";
+import { Badge } from "./components/ui/Badge";
+import { SectionHeading } from "./components/ui/SectionHeading";
+import { SiteHeader } from "./components/layout/SiteHeader";
 
 console.log(document.documentElement.dataset.theme)
 console.log(document.documentElement.hasAttribute("data-theme"))
@@ -8,17 +11,20 @@ console.log(document.documentElement.hasAttribute("data-theme"))
 export const App = () => {
   return (
     <main className="min-h-screen bg-page text-foreground">
-      <div className="mx-auto max-w-6xl px-4 py-8">
-        <ThemeModeControl />
-      </div>
+      <SiteHeader themeControl={<ThemeModeControl />} />
 
       <Container className="py-8">
-        <div className="border border-dashed p-6">
-          <h1>Container Test</h1>
-          <p>
-            Testing responsive container.
-          </p>
-        </div>
+        <Badge>In Development</Badge>
+        <SectionHeading
+          id="about-heading"
+          title="About Me"
+          description="My journey into frontend development and how I approach solving problems."
+        />
+
+        <SectionHeading
+          title="Skills & Tools"
+          description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        />
       </Container>
 
       <div className="flex flex-wrap gap-4 p-8">
@@ -45,6 +51,7 @@ export const App = () => {
           Secondary Disabled
         </Button>
       </div>
+      
     </main>
   );
 }
