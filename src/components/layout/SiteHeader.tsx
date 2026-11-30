@@ -1,4 +1,9 @@
-import { useRef, useState, type ReactNode } from "react";
+import { 
+    useEffect, 
+    useRef, 
+    useState, 
+    type ReactNode 
+} from "react";
 import { Container } from "./Container";
 
 type SiteHeaderProps = {
@@ -18,6 +23,65 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
+  
+  useEffect(() => {
+  const sections = navigationItems
+        .map(({ href }) => document.getElementById(href.slice(1)))
+        .filter(
+        (section): section is HTMLElement => section !== null
+        );
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+        const visibleSections = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort(
+            (a, b) =>
+                a.boundingClientRect.top -
+                b.boundingClientRect.top
+            );
+
+        const currentSection = visibleSections[0];
+
+        if (currentSection) {
+            setActiveHref(`#${currentSection.target.id}`);
+        }
+        },
+        {
+        root: null,
+        rootMargin: "-20% 0px -70% 0px",
+        threshold: 0,
+        }
+    );
+
+    sections.forEach((section) => {
+        observer.observe(section);
+    });
+
+    // Synchronize with direct URL hash and browser history.
+    const syncHash = () => {
+        const hash = window.location.hash;
+
+        const isValidHash = navigationItems.some(
+        (item) => item.href === hash
+        );
+
+        if (isValidHash) {
+        setActiveHref(hash);
+        }
+    };
+
+    window.addEventListener("hashchange", syncHash);
+
+    syncHash();
+
+    return () => {
+        observer.disconnect();
+        window.removeEventListener("hashchange", syncHash);
+    };
+    }, []);
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
