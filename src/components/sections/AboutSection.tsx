@@ -34,25 +34,26 @@ export const AboutSection = ({ profileImage }: AboutSectionProps) => {
               </span>
             </div>
           )}
+          <div className="text-justify">
+            <p>
+              Hi, I'am Muhammad Rifai. My journey into frontend development is built around practice, curiosity, and continuous improvement.
+              I&apos;m a self-directed learner focused on frontend development. I build my skills
+              through structured study, documentation, and hands-on projects, turning what I learn
+              into working interfaces.
+            </p>
 
-          <p>
-            Hi, I'am Muhammad Rifai. My journey into frontend development is built around practice, curiosity, and continuous improvement.
-            I&apos;m a self-directed learner focused on frontend development. I build my skills
-            through structured study, documentation, and hands-on projects, turning what I learn
-            into working interfaces.
-          </p>
+            <p className="mt-5">
+              My current work involves React, TypeScript, JavaScript, and Tailwind CSS. I enjoy
+              translating requirements into clear, responsive interfaces and breaking larger
+              problems into smaller steps that can be implemented and tested.
+            </p>
 
-          <p className="mt-5">
-            My current work involves React, TypeScript, JavaScript, and Tailwind CSS. I enjoy
-            translating requirements into clear, responsive interfaces and breaking larger
-            problems into smaller steps that can be implemented and tested.
-          </p>
-
-          <p className="mt-5">
-            I use AI as a supporting tool for exploring documentation, understanding syntax, and
-            reviewing ideas. I remain responsible for understanding the code, verifying the
-            results, and making technical decisions.
-          </p>
+            <p className="mt-5">
+              I use AI as a supporting tool for exploring documentation, understanding syntax, and
+              reviewing ideas. I remain responsible for understanding the code, verifying the
+              results, and making technical decisions.
+            </p>
+          </div>
         </div>
       </Container>
     </section>
