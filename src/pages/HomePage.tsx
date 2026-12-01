@@ -8,7 +8,7 @@ import { SkillsSection } from "../components/sections/SkillsSection";
 
 export const HomePage = () => {
   return (
-    <>
+    <div className="">
       <HeroSection />
       <ProjectSection />
       <AboutSection />
@@ -16,6 +16,6 @@ export const HomePage = () => {
       <HowIWorkSection />
       <LearningMindsetSection />
       <ContactSection />
-    </>
+    </div>
   );
 };

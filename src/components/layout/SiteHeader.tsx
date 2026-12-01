@@ -14,7 +14,8 @@ export type SiteHeaderProps = {
 
 const navigationItems = [
   { label: "Home", to: "/", hash: "#home" },
-  { label: "Project", to: "/#projects", hash: "#projects" },
+  { label: "Projects", to: "/#projects", hash: "#projects" },
+  { label: "About Me", to: "/#about", hash: "#about" },
   { label: "Contact", to: "/#contact", hash: "#contact" },
 ] as const;
 
