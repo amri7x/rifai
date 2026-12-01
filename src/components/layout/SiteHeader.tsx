@@ -4,6 +4,7 @@ import {
     useState, 
     type ReactNode 
 } from "react";
+import { Link, useLocation } from "react-router";
 import { Container } from "./Container";
 
 type SiteHeaderProps = {
@@ -21,10 +22,16 @@ export function SiteHeader({
   brandName = "Rifai",
   themeControl,
 }: SiteHeaderProps) {
+  const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState("#home");
   
   useEffect(() => {
+  if (location.pathname !== "/") {
+    setActiveHref("");
+    return;
+  }
+
   const sections = navigationItems
         .map(({ href }) => document.getElementById(href.slice(1)))
         .filter(
@@ -81,7 +88,7 @@ export function SiteHeader({
         observer.disconnect();
         window.removeEventListener("hashchange", syncHash);
     };
-    }, []);
+    }, [location.pathname]);
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -123,13 +130,13 @@ export function SiteHeader({
         <div className="flex min-h-16 items-center justify-between gap-4">
 
           {/* Brand */}
-          <a
-            href="#home"
+          <Link
+            to="/"
             onClick={() => handleNavigation("#home")}
             className="shrink-0 text-lg font-bold tracking-tight text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             {brandName}
-          </a>
+          </Link>
 
           {/* Desktop / Tablet Navigation */}
           <nav
@@ -137,9 +144,9 @@ export function SiteHeader({
             className="hidden items-center gap-1 md:flex"
           >
             {navigationItems.map((item) => (
-              <a
+              <Link
                 key={item.href}
-                href={item.href}
+                to={`/${item.href}`}
                 aria-current={
                   activeHref === item.href ? "location" : undefined
                 }
@@ -147,7 +154,7 @@ export function SiteHeader({
                 className={getLinkClasses(item.href)}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -195,9 +202,9 @@ export function SiteHeader({
         >
           <div className="flex flex-col gap-1">
             {navigationItems.map((item) => (
-              <a
+              <Link
                 key={item.href}
-                href={item.href}
+                to={`/${item.href}`}
                 aria-current={
                   activeHref === item.href ? "location" : undefined
                 }
@@ -205,7 +212,7 @@ export function SiteHeader({
                 className={getLinkClasses(item.href)}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </nav>
