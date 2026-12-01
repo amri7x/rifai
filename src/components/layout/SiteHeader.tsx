@@ -1,98 +1,68 @@
-import { 
-    useEffect, 
-    useRef, 
-    useState, 
-    type ReactNode 
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
 } from "react";
 import { Link, useLocation } from "react-router";
 import { Container } from "./Container";
 
-type SiteHeaderProps = {
+export type SiteHeaderProps = {
   brandName?: string;
   themeControl?: ReactNode;
 };
 
 const navigationItems = [
-  { label: "Home", href: "#home" },
-  { label: "Project", href: "#project" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", to: "/", hash: "#home" },
+  { label: "Project", to: "/#projects", hash: "#projects" },
+  { label: "Contact", to: "/#contact", hash: "#contact" },
 ] as const;
 
-export function SiteHeader({
+export const SiteHeader = ({
   brandName = "Rifai",
   themeControl,
-}: SiteHeaderProps) {
+}: SiteHeaderProps) => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeHref, setActiveHref] = useState("#home");
-  
-  useEffect(() => {
-  if (location.pathname !== "/") {
-    setActiveHref("");
-    return;
-  }
+  const [activeHash, setActiveHash] = useState("#home");
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const sections = navigationItems
-        .map(({ href }) => document.getElementById(href.slice(1)))
-        .filter(
-        (section): section is HTMLElement => section !== null
-        );
+  useEffect(() => {
+    if (location.pathname !== "/") {
+      setActiveHash("");
+      return;
+    }
+
+    setActiveHash(location.hash || "#home");
+
+    const sections = navigationItems
+      .map(({ hash }) => document.getElementById(hash.slice(1)))
+      .filter((section): section is HTMLElement => section !== null);
 
     if (sections.length === 0) return;
 
     const observer = new IntersectionObserver(
-        (entries) => {
-        const visibleSections = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort(
-            (a, b) =>
-                a.boundingClientRect.top -
-                b.boundingClientRect.top
-            );
-
-        const currentSection = visibleSections[0];
+      (entries) => {
+        const currentSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
 
         if (currentSection) {
-            setActiveHref(`#${currentSection.target.id}`);
+          setActiveHash(`#${currentSection.target.id}`);
         }
-        },
-        {
-        root: null,
+      },
+      {
         rootMargin: "-20% 0px -70% 0px",
         threshold: 0,
-        }
+      },
     );
 
-    sections.forEach((section) => {
-        observer.observe(section);
-    });
+    sections.forEach((section) => observer.observe(section));
 
-    // Synchronize with direct URL hash and browser history.
-    const syncHash = () => {
-        const hash = window.location.hash;
+    return () => observer.disconnect();
+  }, [location.hash, location.pathname]);
 
-        const isValidHash = navigationItems.some(
-        (item) => item.href === hash
-        );
-
-        if (isValidHash) {
-        setActiveHref(hash);
-        }
-    };
-
-    window.addEventListener("hashchange", syncHash);
-
-    syncHash();
-
-    return () => {
-        observer.disconnect();
-        window.removeEventListener("hashchange", syncHash);
-    };
-    }, [location.pathname]);
-
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  const getLinkClasses = (href: string) => {
+  const getLinkClasses = (hash: string) => {
     const baseClasses = [
       "relative inline-flex min-h-10 items-center",
       "rounded-md px-3 py-2 text-sm",
@@ -114,13 +84,11 @@ export function SiteHeader({
       "hover:bg-secondary-hover hover:text-primary",
     ].join(" ");
 
-    return `${baseClasses} ${
-      activeHref === href ? activeClasses : inactiveClasses
-    }`;
+    return `${baseClasses} ${activeHash === hash ? activeClasses : inactiveClasses}`;
   };
 
-  const handleNavigation = (href: string) => {
-    setActiveHref(href);
+  const handleNavigation = (hash: string) => {
+    setActiveHash(hash);
     setIsMenuOpen(false);
   };
 
@@ -128,8 +96,6 @@ export function SiteHeader({
     <header className="sticky top-0 z-50 border-b border-border bg-surface">
       <Container>
         <div className="flex min-h-16 items-center justify-between gap-4">
-
-          {/* Brand */}
           <Link
             to="/"
             onClick={() => handleNavigation("#home")}
@@ -138,47 +104,33 @@ export function SiteHeader({
             {brandName}
           </Link>
 
-          {/* Desktop / Tablet Navigation */}
-          <nav
-            aria-label="Main navigation"
-            className="hidden items-center gap-1 md:flex"
-          >
+          <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
             {navigationItems.map((item) => (
               <Link
-                key={item.href}
-                to={`/${item.href}`}
-                aria-current={
-                  activeHref === item.href ? "location" : undefined
-                }
-                onClick={() => handleNavigation(item.href)}
-                className={getLinkClasses(item.href)}
+                key={item.hash}
+                to={item.to}
+                aria-current={activeHash === item.hash ? "location" : undefined}
+                onClick={() => handleNavigation(item.hash)}
+                className={getLinkClasses(item.hash)}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          {/* Theme Control and Phone Menu Button */}
           <div className="flex shrink-0 items-center gap-2">
             {themeControl}
 
             <button
               ref={menuButtonRef}
               type="button"
-              aria-label={
-                isMenuOpen
-                  ? "Close navigation menu"
-                  : "Open navigation menu"
-              }
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
-              onClick={() => setIsMenuOpen((prev) => !prev)}
+              onClick={() => setIsMenuOpen((previous) => !previous)}
               className="inline-flex size-10 items-center justify-center rounded-md text-foreground transition-colors hover:bg-secondary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring md:hidden"
             >
-              <span
-                aria-hidden="true"
-                className="flex flex-col gap-1.5"
-              >
+              <span aria-hidden="true" className="flex flex-col gap-1.5">
                 <span className="h-0.5 w-5 bg-current" />
                 <span className="h-0.5 w-5 bg-current" />
                 <span className="h-0.5 w-5 bg-current" />
@@ -187,7 +139,6 @@ export function SiteHeader({
           </div>
         </div>
 
-        {/* Phone Navigation */}
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
@@ -203,13 +154,11 @@ export function SiteHeader({
           <div className="flex flex-col gap-1">
             {navigationItems.map((item) => (
               <Link
-                key={item.href}
-                to={`/${item.href}`}
-                aria-current={
-                  activeHref === item.href ? "location" : undefined
-                }
-                onClick={() => handleNavigation(item.href)}
-                className={getLinkClasses(item.href)}
+                key={item.hash}
+                to={item.to}
+                aria-current={activeHash === item.hash ? "location" : undefined}
+                onClick={() => handleNavigation(item.hash)}
+                className={getLinkClasses(item.hash)}
               >
                 {item.label}
               </Link>
@@ -219,4 +168,4 @@ export function SiteHeader({
       </Container>
     </header>
   );
-}
+};

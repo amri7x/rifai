@@ -1,6 +1,7 @@
 import { Container } from "../layout/Container";
+import { Link } from "react-router";
 
-type HeroSectionProps = {
+export type HeroSectionProps = {
   profileImage?: string;
 };
 
@@ -28,9 +29,9 @@ const secondaryLinkClasses = [
   "motion-reduce:transition-none",
 ].join(" ");
 
-export function HeroSection({
+export const HeroSection = ({
   profileImage,
-}: HeroSectionProps) {
+}: HeroSectionProps) => {
   return (
     <section
       id="home"
@@ -63,19 +64,19 @@ export function HeroSection({
 
             {/* CTA */}
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#project"
+              <Link
+                to="/#projects"
                 className={primaryLinkClasses}
               >
                 View Projects
-              </a>
+              </Link>
 
-              <a
-                href="#contact"
+              <Link
+                to="/#contact"
                 className={secondaryLinkClasses}
               >
                 Contact Me
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -102,4 +103,4 @@ export function HeroSection({
       </Container>
     </section>
   );
-}
+};
