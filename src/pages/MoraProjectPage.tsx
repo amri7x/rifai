@@ -2,6 +2,10 @@ import { Link } from "react-router";
 import { Container } from "../components/layout/Container";
 import { Badge } from "../components/ui/Badge";
 import { SectionHeading } from "../components/ui/SectionHeading";
+import {
+  TechnicalBreakdownAccordion,
+  type TechnicalBreakdownAccordionItem,
+} from "../components/project/TechnicalBreakdownAccordion";
 
 const technologies = [
   ["React 19", "Component-based interface rendering."],
@@ -15,6 +19,92 @@ const technologies = [
   ["ESLint 10", "Configured code-quality tooling; no automated test framework is installed."],
   ["JavaScript ES Modules", "Module format used by the Vite application."],
 ] as const;
+
+// Temporary content to validate accordion interactions and sticky positioning.
+// Replace these entries with source-verified MORA explanations after the UI is tested.
+const createPlaceholderContent = (topic: string) => (
+  <>
+    <div className="flex flex-wrap items-center gap-2">
+      <Badge>Placeholder only</Badge>
+      <span className="text-xs">Not evidence of an implemented MORA feature.</span>
+    </div>
+
+    <section className="space-y-2">
+      <h3 className="font-semibold text-foreground">What it does</h3>
+      <p>
+        This is temporary sample content for the {topic} section. The final explanation will
+        describe one specific API, component, or function in plain language while preserving the
+        exact technical terminology. It should help a recruiter understand the topic before
+        opening the repository.
+      </p>
+      <p>
+        This second paragraph adds enough content to test scrolling inside a long explanation.
+        The expanded heading should remain visible below the main site header while this text
+        moves beneath it.
+      </p>
+    </section>
+
+    <section className="space-y-2">
+      <h3 className="font-semibold text-foreground">How the example is presented</h3>
+      <p>
+        The final case study will connect the API to its actual use in MORA: where it is called,
+        what input it receives, what processing takes place, and which component consumes the
+        result. This placeholder intentionally makes no claims about the MORA implementation.
+      </p>
+      <pre className="overflow-x-auto rounded-lg border border-border bg-page p-4 text-xs text-foreground">
+        <code>{`// Placeholder example only
+const example = {
+  input: "sample input",
+  process: "example operation",
+  output: "sample result",
+};`}</code>
+      </pre>
+    </section>
+
+    <section className="space-y-2">
+      <h3 className="font-semibold text-foreground">Example workflow</h3>
+      <ol className="list-inside list-decimal space-y-2">
+        <li>A user starts an action in the interface.</li>
+        <li>The relevant route or component receives the input.</li>
+        <li>A processing step transforms the example value.</li>
+        <li>The result is passed to the next UI layer.</li>
+        <li>The interface displays the resulting state.</li>
+      </ol>
+    </section>
+
+    <section className="space-y-2">
+      <h3 className="font-semibold text-foreground">Implementation evidence</h3>
+      <p>
+        Final content will include the exact repository path and, when available, a link to the
+        relevant commit and source lines. No source reference is attached to this placeholder.
+      </p>
+      <p className="rounded-lg border border-dashed border-border bg-page p-4 text-xs">
+        Source reference: pending source audit.
+      </p>
+    </section>
+  </>
+);
+
+const placeholderTechnicalBreakdown: readonly TechnicalBreakdownAccordionItem[] = [
+  {
+    id: "placeholder-api-example",
+    title: "Placeholder — API breakdown example",
+    supportingLabel: "Temporary content · sticky and scroll test",
+    content: createPlaceholderContent("API breakdown"),
+  },
+  {
+    id: "placeholder-component-example",
+    title: "Placeholder — component breakdown example",
+    supportingLabel: "Temporary content · independent toggle test",
+    content: createPlaceholderContent("component breakdown"),
+  },
+  {
+    id: "placeholder-data-flow-example",
+    title: "Placeholder — data-flow breakdown example",
+    supportingLabel: "Temporary content · sticky handoff test",
+    content: createPlaceholderContent("data-flow breakdown"),
+  },
+];
 
 const verifiedFeatures = [
   "Nested React Router layout with lazy-loaded Home and Products route modules.",
@@ -167,6 +257,24 @@ export const MoraProjectPage = () => {
               </div>
             ))}
           </dl>
+        </Container>
+      </section>
+
+      <section aria-labelledby="mora-technical-breakdown-title">
+        <Container className={sectionClasses}>
+          <SectionHeading
+            id="mora-technical-breakdown-title"
+            title="Technical Implementation Breakdown"
+            description="Temporary interaction preview. All entries below are placeholders, not verified MORA implementation details."
+          />
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">
+            Open one or more items, then scroll through the expanded content. Each expanded
+            heading should remain sticky below the main site header and stop at the end of its
+            own accordion item.
+          </p>
+          <div className="mt-8">
+            <TechnicalBreakdownAccordion items={placeholderTechnicalBreakdown} />
+          </div>
         </Container>
       </section>
 
