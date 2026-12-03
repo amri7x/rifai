@@ -1,4 +1,10 @@
-import { useState, type ReactNode } from "react";
+
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 
 export type TechnicalBreakdownAccordionItem = {
   id: string;
@@ -11,18 +17,63 @@ export type TechnicalBreakdownAccordionProps = {
   items: readonly TechnicalBreakdownAccordionItem[];
 };
 
+type PendingScrollRestore = {
+  itemId: string;
+  viewportTop: number;
+};
+
 export const TechnicalBreakdownAccordion = ({
   items,
 }: TechnicalBreakdownAccordionProps) => {
-  const [openItems, setOpenItems] = useState<Set<string>>(() => new Set());
+  const [openItems, setOpenItems] = useState<Set<string>>(
+    () => new Set(),
+  );
+
+  const triggerRefs = useRef(new Map<string, HTMLButtonElement>());
+  const pendingRestore = useRef<PendingScrollRestore | null>(null);
+
+  useLayoutEffect(() => {
+    const pending = pendingRestore.current;
+
+    if (!pending) return;
+
+    const trigger = triggerRefs.current.get(pending.itemId);
+
+    if (!trigger) {
+      pendingRestore.current = null;
+      return;
+    }
+
+    const currentTop = trigger.getBoundingClientRect().top;
+    const difference = currentTop - pending.viewportTop;
+
+    if (Math.abs(difference) > 1) {
+      window.scrollBy({
+        top: difference,
+        behavior: "instant",
+      });
+    }
+
+    pendingRestore.current = null;
+  }, [openItems]);
 
   const toggleItem = (itemId: string) => {
+    const trigger = triggerRefs.current.get(itemId);
+
     setOpenItems((currentItems) => {
       const nextItems = new Set(currentItems);
 
       if (nextItems.has(itemId)) {
+        if (trigger) {
+          pendingRestore.current = {
+            itemId,
+            viewportTop: trigger.getBoundingClientRect().top,
+          };
+        }
+
         nextItems.delete(itemId);
       } else {
+        pendingRestore.current = null;
         nextItems.add(itemId);
       }
 
@@ -44,6 +95,13 @@ export const TechnicalBreakdownAccordion = ({
             className="relative scroll-mt-28 rounded-xl border border-border bg-surface"
           >
             <button
+              ref={(node) => {
+                if (node) {
+                  triggerRefs.current.set(item.id, node);
+                } else {
+                  triggerRefs.current.delete(item.id);
+                }
+              }}
               id={triggerId}
               type="button"
               aria-expanded={isOpen}
@@ -67,7 +125,10 @@ export const TechnicalBreakdownAccordion = ({
               ].join(" ")}
             >
               <span className="min-w-0">
-                <span className="block font-semibold leading-snug">{item.title}</span>
+                <span className="block font-semibold leading-snug">
+                  {item.title}
+                </span>
+
                 {item.supportingLabel ? (
                   <span className="mt-1 block text-xs font-normal text-muted">
                     {item.supportingLabel}
