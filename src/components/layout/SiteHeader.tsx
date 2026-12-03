@@ -6,6 +6,7 @@ import {
 } from "react";
 import { Link, useLocation } from "react-router";
 import { Container } from "./Container";
+import { ContactMenu } from "./ContactMenu";
 
 export type SiteHeaderProps = {
   brandName?: string;
@@ -16,7 +17,6 @@ const navigationItems = [
   { label: "Home", to: "/", hash: "#home" },
   { label: "Projects", to: "/#projects", hash: "#projects" },
   { label: "About Me", to: "/#about", hash: "#about" },
-  { label: "Contact", to: "/#contact", hash: "#contact" },
 ] as const;
 
 export const SiteHeader = ({
@@ -117,6 +117,7 @@ export const SiteHeader = ({
                 {item.label}
               </Link>
             ))}
+            <ContactMenu />
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -164,6 +165,9 @@ export const SiteHeader = ({
                 {item.label}
               </Link>
             ))}
+            <div className="px-3 py-1">
+              <ContactMenu onSelect={() => setIsMenuOpen(false)} />
+            </div>
           </div>
         </nav>
       </Container>

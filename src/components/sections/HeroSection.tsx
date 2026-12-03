@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Container } from "../layout/Container";
+import { contactLinks } from "../../data/contactLinks";
 
 const primaryLinkClasses = [
   "inline-flex min-h-11 items-center justify-center",
@@ -13,15 +14,13 @@ const primaryLinkClasses = [
   "motion-reduce:transition-none",
 ].join(" ");
 
-const secondaryLinkClasses = [
-  "inline-flex min-h-11 items-center justify-center",
-  "rounded-lg border border-primary px-5 py-3",
-  "text-sm font-semibold text-primary",
+const socialLinkClasses = [
+  "inline-flex size-11 items-center justify-center",
+  "rounded-lg border border-border text-muted",
   "transition-colors duration-150",
-  "hover:bg-secondary-hover active:bg-secondary-active",
-  "focus-visible:outline-none",
-  "focus-visible:ring-2 focus-visible:ring-focus-ring",
-  "focus-visible:ring-offset-2",
+  "hover:border-primary hover:bg-secondary-hover hover:text-primary",
+  "focus-visible:outline-none focus-visible:ring-2",
+  "focus-visible:ring-focus-ring focus-visible:ring-offset-2",
   "motion-reduce:transition-none",
 ].join(" ");
 
@@ -47,14 +46,26 @@ export const HeroSection = () => {
             change, and continuously improving through feedback.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link to="/#projects" className={primaryLinkClasses}>
               View Projects
             </Link>
 
-            <Link to="/#contact" className={secondaryLinkClasses}>
-              Contact Me
-            </Link>
+            <div className="flex items-center gap-2" aria-label="Social and contact links">
+              {contactLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  aria-label={link.label}
+                  title={link.label}
+                  target={link.isExternal ? "_blank" : undefined}
+                  rel={link.isExternal ? "noreferrer" : undefined}
+                  className={socialLinkClasses}
+                >
+                  {link.icon}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </Container>
