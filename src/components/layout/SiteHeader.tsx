@@ -165,8 +165,8 @@ export const SiteHeader = ({
                 {item.label}
               </Link>
             ))}
-            <div className="px-3 py-1">
-              <ContactMenu onSelect={() => setIsMenuOpen(false)} />
+            <div className="py-1">
+              <ContactMenu mobile onSelect={() => setIsMenuOpen(false)} />
             </div>
           </div>
         </nav>
