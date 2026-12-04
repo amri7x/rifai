@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useLocation } from "react-router";
 
 const getScrollBehavior = (): ScrollBehavior => (
@@ -8,16 +8,21 @@ const getScrollBehavior = (): ScrollBehavior => (
 export const HashScrollManager = () => {
   const location = useLocation();
 
-  useEffect(() => {
-    if (location.pathname !== "/") return;
-
+  useLayoutEffect(() => {
     const behavior = getScrollBehavior();
 
+    // A route navigation without a hash should always start at the new page top.
+    // Project detail routes use instant scrolling to avoid carrying over the
+    // previous Home scroll position or animating through the old page.
     if (!location.hash) {
-      window.scrollTo({ top: 0, behavior });
+      window.scrollTo({
+        top: 0,
+        behavior: location.pathname === "/" ? behavior : "instant",
+      });
       return;
     }
 
+    // Preserve smooth anchor navigation on the Home page, including reduced motion.
     const targetId = decodeURIComponent(location.hash.slice(1));
     let frameId: number;
     let attempts = 0;
