@@ -10,77 +10,29 @@ export type Project = {
   isPlaceholder?: boolean;
 };
 
+/**
+ * Public project list.
+ * Keep this list limited to projects whose current scope and evidence have
+ * been reviewed for the portfolio. Layout-test/demo entries belong in a
+ * separate local fixture, not in the public gallery.
+ */
 export const projects: Project[] = [
   {
     id: "mora",
-    name: "MORA",
-    category: "Frontend E-commerce Application",
+    name: "MORA — E-commerce Frontend Rebuild",
+    category: "Frontend E-commerce Learning Project",
     status: "In Development",
     description:
-      "A frontend e-commerce application built with React and TypeScript. Includes catalogue data loading, response validation, filtering, sorting, and product browsing.",
+      "A learning-driven React and TypeScript rebuild that connects a remote product API to validated loader data, typed components, and URL query state.",
     technologies: [
       "React",
       "TypeScript",
       "React Router",
-      "Tailwind CSS",
+      "Vite",
+      "Tailwind CSS v4",
       "Zod",
     ],
-    previewLabel: "MORA Product Catalogue",
+    previewLabel: "MORA Rebuild screenshot pending",
     href: "/projects/mora",
-  },
-  {
-    id: "jimpitan-rt2",
-    name: "Jimpitan RT2",
-    category: "Community Finance Application",
-    status: "In Development",
-    description:
-      "A community finance application for recording neighborhood contributions and supporting transparent financial administration.",
-    technologies: ["React", "TypeScript", "Firebase"],
-    previewLabel: "Jimpitan RT2 Dashboard",
-    isPlaceholder: true,
-  },
-  {
-    id: "dummy-project-03",
-    name: "Dummy Project 03",
-    category: "Dashboard Interface",
-    status: "Demo Content",
-    description:
-      "Sample dashboard content used to test consistent card dimensions, longer descriptions, and responsive grid behavior.",
-    technologies: ["React", "TypeScript", "Dashboard UI"],
-    previewLabel: "Dashboard Preview",
-    isPlaceholder: true,
-  },
-  {
-    id: "dummy-project-04",
-    name: "Dummy Project 04",
-    category: "Task Management Application",
-    status: "Demo Content",
-    description:
-      "Sample task management content used to test technology labels and card alignment across multiple rows.",
-    technologies: ["React", "TypeScript", "CSS"],
-    previewLabel: "Task Manager Preview",
-    isPlaceholder: true,
-  },
-  {
-    id: "dummy-project-05",
-    name: "Dummy Project 05",
-    category: "Product Landing Page",
-    status: "Demo Content",
-    description:
-      "Sample landing page content with a longer project title and description to validate text wrapping.",
-    technologies: ["Vite", "TypeScript", "Tailwind CSS"],
-    previewLabel: "Landing Page Preview",
-    isPlaceholder: true,
-  },
-  {
-    id: "dummy-project-06",
-    name: "Dummy Project 06",
-    category: "Web Application",
-    status: "Demo Content",
-    description:
-      "An additional sample project to review how the project gallery behaves as the number of cards grows.",
-    technologies: ["React", "API", "Responsive UI"],
-    previewLabel: "Web App Preview",
-    isPlaceholder: true,
   },
 ];
